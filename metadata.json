@@ -1,0 +1,5 @@
+{
+  "name": "Checkers Master",
+  "description": "A fully functional Checkers (Damas) game built with React and Tailwind CSS, featuring move validation, capturing logic, and king promotion.",
+  "requestFramePermissions": []
+}
