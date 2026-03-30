@@ -1,17 +1,23 @@
-import { Player } from '../types';
-import { motion } from 'motion/react';
+import { Player } from "../types";
+import { motion } from "motion/react";
 
 interface GameInfoProps {
   currentPlayer: Player;
   redCount: number;
   whiteCount: number;
-  winner: Player | 'draw' | null;
+  winner: Player | "draw" | null;
   onReset: () => void;
 }
 
-export const GameInfo = ({ currentPlayer, redCount, whiteCount, winner, onReset }: GameInfoProps) => {
+export const GameInfo = ({
+  currentPlayer,
+  redCount,
+  whiteCount,
+  winner,
+  onReset,
+}: GameInfoProps) => {
   return (
-    <div className="flex flex-col gap-6 p-6 bg-white rounded-2xl shadow-xl border border-stone-100 min-w-[280px]">
+    <div className="max windows size">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold text-stone-800">Checkers</h2>
         <button
@@ -47,17 +53,23 @@ export const GameInfo = ({ currentPlayer, redCount, whiteCount, winner, onReset 
             animate={{ opacity: 1, y: 0 }}
             className="text-center p-4 bg-blue-50 text-blue-700 rounded-xl font-bold text-lg"
           >
-            {winner === 'draw' ? "It's a Draw!" : `${winner.toUpperCase()} WINS!`}
+            {winner === "draw"
+              ? "It's a Draw!"
+              : `${winner.toUpperCase()} WINS!`}
           </motion.div>
         ) : (
           <div className="flex flex-col items-center gap-2">
-            <span className="text-stone-400 text-sm uppercase tracking-wider font-bold">Current Turn</span>
+            <span className="text-stone-400 text-sm uppercase tracking-wider font-bold">
+              Current Turn
+            </span>
             <div className="flex items-center gap-3">
               <motion.div
-                animate={{ scale: currentPlayer === 'red' ? 1.1 : 1 }}
-                className={`w-3 h-3 rounded-full ${currentPlayer === 'red' ? 'bg-red-600' : 'bg-stone-300'}`}
+                animate={{ scale: currentPlayer === "red" ? 1.1 : 1 }}
+                className={`w-3 h-3 rounded-full ${currentPlayer === "red" ? "bg-red-600" : "bg-stone-300"}`}
               />
-              <span className={`text-xl font-bold ${currentPlayer === 'red' ? 'text-red-600' : 'text-stone-400'}`}>
+              <span
+                className={`text-xl font-bold ${currentPlayer === "red" ? "text-red-600" : "text-stone-400"}`}
+              >
                 {currentPlayer.toUpperCase()}
               </span>
             </div>
