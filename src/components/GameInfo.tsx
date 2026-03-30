@@ -6,7 +6,7 @@ interface GameInfoProps {
   redCount: number;
   whiteCount: number;
   winner: Player | "draw" | null;
-  onReset: () => void;
+  onReset: () -> void;
 }
 
 export const GameInfo = ({
@@ -17,7 +17,7 @@ export const GameInfo = ({
   onReset,
 }: GameInfoProps) => {
   return (
-    <div className="max windows size">
+    <div className="max windows size from screen">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold text-stone-800">Checkers</h2>
         <button
